@@ -1,27 +1,26 @@
-def knapsack(weights, values, capacity):
-    n = len(values)
-    # DPテーブルの初期化 (行: 品物数 + 1, 列: 容量 + 1)
-    # dp[i][w] は、i番目までの品物を使い、容量がwの時の最大価値を表す
-    dp = [[0 for _ in range(capacity + 1)] for _ in range(n + 1)]
+weights = [4, 8, 3, 5, 9, 2, 3, 1, 5, 2, 4, 2, 7, 10, 3, 13, 11, 8]
+values = [6, 12, 4, 3, 7, 1, 3, 2, 7, 3, 4, 2, 10, 13, 5, 16, 14, 9]
+capacity = 45
 
-    for i in range(1, n + 1):
-        for w in range(1, capacity + 1):
-            # i番目の品物がナップサックの許容量wを超える場合
-            if weights[i-1] > w:
-                dp[i][w] = dp[i-1][w]
-            else:
-                # i番目の品物を「入れない場合」と「入れる場合」の最大値を比較
-                dp[i][w] = max(dp[i-1][w], dp[i-1][w - weights[i-1]] + values[i-1])
+n = len(weights)
 
-    return dp[n][capacity]
+best_value = 0
+best_items = []
 
-# --- 実行例 ---
-# 品物の重さ
-weights = [2, 3, 4, 7]
-# 品物の価値
-values = [3, 4, 5, 8]
-# ナップサックの容量
-capacity = 7
+for bit in range(1 << n):
+    total_weight = 0
+    total_value = 0
+    items = []
 
-max_value = knapsack(weights, values, capacity)
-print(f"最大価値: {max_value}")
+    for i in range(n):
+        if bit & (1 << i):
+            total_weight += weights[i]
+            total_value += values[i]
+            items.append(i + 1)
+
+    if total_weight <= capacity and total_value > best_value:
+        best_value = total_value
+        best_items = items
+
+print("選ぶ品物:", best_items)
+print("最大価格:", best_value)
