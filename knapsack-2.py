@@ -5,10 +5,10 @@ capacity = 45
 
 n = len(weights)
 
-# dp[i][w] = i番目までの品物で容量wの時の最大価格
+# テーブル
 dp = [[0] * (capacity + 1) for i in range(n + 1)]
 
-# DPテーブルに記録する
+# テーブルに記録する
 for i in range(1, n + 1):
     for w in range(capacity + 1):
         if weights[i - 1] <= w:
